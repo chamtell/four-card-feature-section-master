@@ -1,0 +1,377 @@
+/* ========================================
+   CSS RESET & ROOT VARIABLES
+   ======================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  /* Primary Colors */
+  --color-red: hsl(0, 78%, 62%);
+  --color-cyan: hsl(180, 62%, 55%);
+  --color-orange: hsl(34, 97%, 64%);
+  --color-blue: hsl(212, 86%, 64%);
+
+  /* Neutral Colors */
+  --color-grey-500: hsl(234, 12%, 34%);
+  --color-grey-400: hsl(212, 6%, 44%);
+  --color-white: hsl(0, 0%, 100%);
+
+  /* Typography */
+  --font-family: "Poppins", sans-serif;
+  --font-weight-light: 200;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-size-body: 15px;
+
+  /* Layout */
+  --max-width-mobile: 375px;
+  --max-width-desktop: 1440px;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-grey-500);
+  background-color: #f3f3f3;
+  line-height: 1.6;
+}
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 36px;
+  color: var(--color-grey-500);
+}
+
+h2 {
+  font-size: 20px;
+  color: var(--color-grey-500);
+}
+
+p {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-grey-400);
+  line-height: 1.7;
+}
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+
+.main-content {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+
+.hero-section {
+  padding: 60px 20px;
+  background-color: #f3f3f3;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.hero-subtitle {
+  font-size: 39px;
+  font-weight: var(--font-weight-light);
+  color: var(--color-grey-500);
+  letter-spacing: 0.5px;
+}
+
+.hero-title {
+  font-size: 40px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-grey-500);
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  font-size: 16px;
+  color: var(--color-grey-400);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+/* ========================================
+   FEATURES SECTION
+   ======================================== */
+
+.features-section {
+  width: 100%;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: anchor-center;
+}
+/* ========================================
+   FEATURE CARDS
+   ======================================== */
+
+.feature-card {
+  background-color: var(--color-white);
+  border-radius: 8px;
+  padding: 32px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+/* Card Top Border */
+.card-top-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 8px 8px 0 0;
+}
+
+.card-border-cyan {
+  background-color: var(--color-cyan);
+}
+
+.card-border-red {
+  background-color: var(--color-red);
+}
+
+.card-border-orange {
+  background-color: var(--color-orange);
+}
+
+.card-border-blue {
+  background-color: var(--color-blue);
+}
+
+/* Card Wrapper */
+.card-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+}
+
+/* Card Body */
+.card-body {
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-grey-500);
+  margin-bottom: 12px;
+}
+
+.card-text {
+  font-size: 13px;
+  color: var(--color-grey-400);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+/* Card Icon */
+.card-icon {
+  display: flex;
+  justify-content: end;
+  margin-top: 30px;
+  min-height: 80px;
+  align-items: flex-end;
+}
+
+svg {
+  width: 64px;
+  height: 64px;
+  display: block;
+}
+/* ========================================
+   CENTER COLUMN (TEAM BUILDER & KARMA)
+   ======================================== */
+
+.center-column {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.card-supervisor {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.card-team-builder {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.card-karma {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.card-calculator {
+  grid-column: 3;
+  grid-row: 1 / 3;
+}
+/* ========================================
+   TABLET RESPONSIVE (768px)
+   ======================================== */
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 40px 20px;
+  }
+
+  .hero-header {
+    margin-bottom: 60px;
+  }
+
+  .hero-title {
+    font-size: 28px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .card-supervisor {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .card-team-builder {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  .card-karma {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .card-calculator {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  .feature-card {
+    padding: 25px;
+  }
+
+  .card-text {
+    margin-bottom: 25px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE (375px)
+   ======================================== */
+
+@media (max-width: 375px) {
+  :root {
+    --font-size-body: 13px;
+  }
+
+  .hero-section {
+    padding: 30px 15px;
+  }
+
+  .hero-header {
+    margin-bottom: 40px;
+  }
+
+  .hero-subtitle {
+    font-size: 12px;
+  }
+
+  .hero-title {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+    max-width: 100%;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card-supervisor,
+  .card-team-builder,
+  .card-karma,
+  .card-calculator {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .feature-card {
+    padding: 22px;
+  }
+
+  .card-title {
+    font-size: 18px;
+  }
+
+  .card-text {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .card-icon {
+    min-height: 70px;
+  }
+
+  svg {
+    width: 56px;
+    height: 56px;
+  }
+}
